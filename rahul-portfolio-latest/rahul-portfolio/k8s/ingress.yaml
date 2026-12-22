@@ -7,6 +7,12 @@ metadata:
   namespace: portfolio
 spec:
   ingressClassName: nginx
+
+  tls:
+    - hosts:
+        - rahul-portfolio.local
+      secretName: rahul-portfolio-tls-secret
+
   rules:
     - host: rahul-portfolio.local
       http:
