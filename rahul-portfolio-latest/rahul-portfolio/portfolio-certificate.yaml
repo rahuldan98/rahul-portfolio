@@ -1,0 +1,13 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: rahul-portfolio-tls
+  namespace: portfolio
+spec:
+  secretName: rahul-portfolio-tls-secret
+  dnsNames:
+    - rahul-portfolio.local
+  issuerRef:
+    name: selfsigned-issuer
+    kind: ClusterIssuer
+    group: cert-manager.io
