@@ -19,6 +19,7 @@ export const skills = [
   { name: 'Kubernetes', level: 92 },
   { name: 'Docker', level: 90 },
   { name: 'OpenShift', level: 85 },
+  { name: 'GitHub Actions', level: 85},
   { name: 'AWS / EKS', level: 85 },
   { name: 'CI/CD', level: 88 },
   { name: 'GitOps / ArgoCD', level: 85 },
@@ -60,7 +61,8 @@ export const experience = [
     company: 'Accenture',
     role: 'Senior DevOps Engineer',
     period: 'Jul 2026 – Present',
-    points: ['TODO: add highlight #1', 'TODO: add highlight #2'],
+    points: ['Build CICD pipeline with Github Actions for integrations and deployment docker based containerized application in EKS',
+	    'TODO: add highlight #2'],
   },
   {
     company: 'Amdocs',
