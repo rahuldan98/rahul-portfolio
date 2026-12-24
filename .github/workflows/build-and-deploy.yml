@@ -8,7 +8,7 @@ on:
     paths-ignore:
       - 'rahul-portfolio-latest/rahul-portfolio/k8s/**'
       - 'README.md'
-      - '.github/workflows/**'
+      
 
 permissions:
   contents: write
