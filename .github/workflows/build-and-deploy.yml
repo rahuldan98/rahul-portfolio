@@ -43,7 +43,7 @@ jobs:
 
       # Step 4: Scan Docker image using Trivy
       - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: 'rahuldan98/rahul-portfolio-latest:${{ github.sha }}'
           format: 'table'
