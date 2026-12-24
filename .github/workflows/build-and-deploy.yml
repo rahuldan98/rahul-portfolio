@@ -64,12 +64,22 @@ jobs:
         run: |
           docker push rahuldan98/rahul-portfolio-latest:${{ github.sha }}
 
-    deploy:
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build-and-deploy
+
+    steps:
+      # Step 7: Checkout repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 8: Configure Git
       - name: Configure Git
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+      # Step 9: Update Kustomize image tag
       - name: Update Kustomize image tag
         env:
           IMAGE_TAG: ${{ github.sha }}
@@ -77,6 +87,7 @@ jobs:
           sed -i "s/newTag:.*/newTag: \"${IMAGE_TAG}\"/" \
             rahul-portfolio-latest/rahul-portfolio/k8s/kustomization.yaml
 
+      # Step 10: Create deployment branch
       - name: Create deployment branch
         id: deployment
         env:
@@ -99,6 +110,7 @@ jobs:
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
+      # Step 11: Create deployment pull request
       - name: Create deployment pull request
         if: steps.deployment.outputs.changed == 'true'
         env:
