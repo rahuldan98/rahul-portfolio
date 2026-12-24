@@ -8,4 +8,4 @@ resources:
 images:
   - name: rahuldan98/rahul-portfolio-latest
     newName: rahuldan98/rahul-portfolio-latest   # TODO: your Docker Hub user
-    newTag: "af98a268e6720d8c14ff701b54e6fbcc50f9bc22"
+    newTag: "b35226687c3530bf68472301d8c4ca1b76a53d41"
