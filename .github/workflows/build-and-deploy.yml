@@ -108,6 +108,7 @@ jobs:
           git push origin "$BRANCH"
 
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+        
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       # Step 11: Create deployment pull request
