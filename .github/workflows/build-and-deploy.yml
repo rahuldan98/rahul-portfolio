@@ -22,12 +22,16 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+
+      # Step 1: Checkout repository
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # Step 2: Set up Docker Buildx
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
+      # Step 3: Build Docker image
       - name: Build Docker Image
         uses: docker/build-push-action@v6
         with:
@@ -38,12 +42,13 @@ jobs:
           pull: true
           tags: rahuldan98/rahul-portfolio-latest:${{ github.sha }}
 
-      # Save Docker image for next job
+      # Step 4: Save Docker image
       - name: Save Docker Image
         run: |
           docker save rahuldan98/rahul-portfolio-latest:${{ github.sha }} \
             -o docker-image.tar
 
+      # Step 5: Upload Docker image artifact
       - name: Upload Docker Image
         uses: actions/upload-artifact@v4
         with:
@@ -63,15 +68,19 @@ jobs:
     needs: build
 
     steps:
+
+      # Step 1: Download Docker image
       - name: Download Docker Image
         uses: actions/download-artifact@v4
         with:
           name: docker-image
 
+      # Step 2: Load Docker image
       - name: Load Docker Image
         run: |
           docker load -i docker-image.tar
 
+      # Step 3: Run Trivy scan
       - name: Run Trivy Security Scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
@@ -83,6 +92,7 @@ jobs:
           vuln-type: os,library
           severity: CRITICAL
 
+      # Step 4: Upload Trivy report
       - name: Upload Trivy Scan Report
         if: always()
         uses: actions/upload-artifact@v4
@@ -104,28 +114,33 @@ jobs:
     needs: trivy-scan
 
     steps:
+
+      # Step 1: Download Docker image
       - name: Download Docker Image
         uses: actions/download-artifact@v4
         with:
           name: docker-image
 
+      # Step 2: Load Docker image
       - name: Load Docker Image
         run: |
           docker load -i docker-image.tar
 
+      # Step 3: Login to Docker Hub
       - name: Login to Docker Hub
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      # Step 4: Push Docker image
       - name: Push Docker Image
         run: |
           docker push rahuldan98/rahul-portfolio-latest:${{ github.sha }}
 
 
   # ==========================================
-  # JOB 4: CREATE DEPLOYMENT PR
+  # JOB 4: CREATE DEPLOYMENT PULL REQUEST
   # ==========================================
 
   deploy:
@@ -135,16 +150,20 @@ jobs:
     needs: push
 
     steps:
+
+      # Step 1: Checkout repository
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           persist-credentials: true
 
+      # Step 2: Configure Git
       - name: Configure Git
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+      # Step 3: Update Kubernetes image tag
       - name: Update Kustomize Image Tag
         env:
           IMAGE_TAG: ${{ github.sha }}
@@ -152,6 +171,7 @@ jobs:
           sed -i "s/newTag:.*/newTag: \"${IMAGE_TAG}\"/" \
             rahul-portfolio-latest/rahul-portfolio/k8s/kustomization.yaml
 
+      # Step 4: Create deployment branch
       - name: Create Deployment Branch
         id: deployment
         env:
@@ -175,3 +195,17 @@ jobs:
 
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
           echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Step 5: Create Deployment Pull Request
+      - name: Create Deployment Pull Request
+        if: steps.deployment.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IMAGE_TAG: ${{ github.sha }}
+          BRANCH: ${{ steps.deployment.outputs.branch }}
+        run: |
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "Deploy portfolio image ${IMAGE_TAG}" \
+            --body "Update Kubernetes image tag to ${IMAGE_TAG}"
