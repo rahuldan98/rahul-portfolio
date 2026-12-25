@@ -17,7 +17,7 @@ jobs:
 
   sempgrep:
     name: Sempgrep Security Scan
-    runs-on: docker://returntocorp/semgrep:latest
+    runs-on: ubuntu-latest
     steps: 
       - name: Checkout repository
         uses: actions/checkout@v4
