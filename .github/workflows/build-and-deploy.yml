@@ -15,9 +15,6 @@ permissions:
 
 jobs:
 
-  # ==========================================
-  # JOB 1: BUILD DOCKER IMAGE
-  # ==========================================
   sempgrep:
     name: Sempgrep Security Scan
     runs-on: docker://returntocorp/semgrep:latest
@@ -35,7 +32,12 @@ jobs:
             rahul-portfolio-latest/rahul-portfolio
 
 
+ # ==========================================
+  # JOB 1: BUILD DOCKER IMAGE
+  # ==========================================
+
   build:
+    needs: sempgrep
     name: Build Docker Image
     runs-on: ubuntu-latest
 
