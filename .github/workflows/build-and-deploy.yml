@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - 'rahul-portfolio-latest/rahul-portfolio/k8s/**'
 
   workflow_dispatch:
 
