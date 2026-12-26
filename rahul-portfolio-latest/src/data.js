@@ -1,6 +1,6 @@
 // ===== Single source of truth for all site content =====
 export const profile = {
-  name: 'Rahul Dan',
+  name: 'Rahul',
   roles: ['DevOps Engineer', 'Kubestronaut', 'Kubernetes & OpenShift Specialist', 'GitOps Enthusiast'],
   tagline: 'I build reliable, automated platforms on Kubernetes and the cloud.',
   // TODO: replace with your own 2-3 line bio
