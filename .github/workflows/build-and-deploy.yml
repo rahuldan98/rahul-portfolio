@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths-ignore:
-      - 'rahul-portfolio-latest/rahul-portfolio/k8s/**'
+      - 'rahul-portfolio-latest/k8s/**'
 
   workflow_dispatch:
 
@@ -29,7 +29,7 @@ jobs:
             -w /src \
             semgrep/semgrep:latest \
             semgrep scan --config auto \
-            rahul-portfolio-latest/rahul-portfolio
+            rahul-portfolio-latest/
 
 
  # ==========================================
