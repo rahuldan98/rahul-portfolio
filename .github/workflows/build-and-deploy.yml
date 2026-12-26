@@ -189,7 +189,7 @@ jobs:
           IMAGE_TAG: ${{ github.sha }}
         run: |
           sed -i "s/newTag:.*/newTag: \"${IMAGE_TAG}\"/" \
-            rahul-portfolio-latest/rahul-portfolio/k8s/kustomization.yaml
+            rahul-portfolio-latest/k8s/kustomization.yaml
 
       # Step 4: Create deployment branch
       - name: Create Deployment Branch
