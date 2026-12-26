@@ -55,8 +55,8 @@ jobs:
       - name: Build Docker Image
         uses: docker/build-push-action@v6
         with:
-          context: ./rahul-portfolio-latest/rahul-portfolio
-          file: ./rahul-portfolio-latest/rahul-portfolio/Dockerfile
+          context: ./rahul-portfolio-latest/
+          file: ./rahul-portfolio-latest/Dockerfile
           push: false
           load: true
           pull: true
