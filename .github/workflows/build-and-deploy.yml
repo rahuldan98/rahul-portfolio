@@ -201,7 +201,7 @@ jobs:
 
           git switch -c "$BRANCH"
 
-          git add rahul-portfolio-latest/rahul-portfolio/k8s/kustomization.yaml
+          git add rahul-portfolio-latest/k8s/kustomization.yaml
 
           if git diff --cached --quiet; then
             echo "No manifest changes to commit."
