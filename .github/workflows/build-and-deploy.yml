@@ -22,7 +22,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Run Semgrep Scan
+      - name: Run Semgrep
         run: |
           docker run --rm \
             -v "${{ github.workspace }}:/src" \
@@ -30,7 +30,6 @@ jobs:
             semgrep/semgrep:latest \
             semgrep scan --config auto \
             rahul-portfolio-latest/
-
 
  # ==========================================
   # JOB 1: BUILD DOCKER IMAGE
