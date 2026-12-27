@@ -14,22 +14,34 @@ permissions:
   pull-requests: write
 
 jobs:
-
   sempgrep:
-    name: Sempgrep Security Scan
+    name: Semgrep Security Scan
     runs-on: ubuntu-latest
-    steps: 
+
+    steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Run Semgrep
+      - name: Cache Semgrep
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/semgrep
+          key: semgrep-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            semgrep-${{ runner.os }}-
+
+      - name: Run Semgrep Scan
         run: |
+          mkdir -p "${HOME}/.cache/semgrep"
+
           docker run --rm \
             -v "${{ github.workspace }}:/src" \
+            -v "${HOME}/.cache/semgrep:/root/.cache/semgrep" \
             -w /src \
             semgrep/semgrep:latest \
             semgrep scan --config auto \
             rahul-portfolio-latest/
+
 
  # ==========================================
   # JOB 1: BUILD DOCKER IMAGE
